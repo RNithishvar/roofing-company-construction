@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>{{head:home}}</head>
+<body>
+{{header:home}}
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Try on a new roof. <span>See what it costs.</span></h1>
+    <canvas id="house" role="img" aria-label="3D model of a brick house wearing the roof you have picked. Drag to turn it."></canvas>
+    <img class="still" src="/img/still.webp" width="1280" height="960" alt="Brick house with a new slate roof" loading="lazy">
+    <p class="hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8 3 12l4 4M17 8l4 4-4 4M3 12h18"/></svg>Drag to turn</p>
+
+    <form id="quote" class="card" name="roof-quote" method="POST" action="/" data-netlify="true" netlify-honeypot="company" novalidate>
+      <input type="hidden" name="form-name" value="roof-quote">
+      <input type="hidden" name="estimate"><input type="hidden" name="link">
+      <p class="trap"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <div class="price-row"><span>Rough price, fitted</span><output id="price" for="size" aria-live="polite">{{startPrice}}</output></div>
+      <ol class="progress" aria-label="Five questions"><li class="done"><span class="sr">Shape</span></li><li><span class="sr">Size</span></li><li><span class="sr">Covering</span></li><li><span class="sr">Extras</span></li><li><span class="sr">Your details</span></li></ol>
+
+      <fieldset class="step"><legend class="q" tabindex="-1">What shape is the roof?</legend><div class="choices">{{shapes}}</div></fieldset>
+      <fieldset class="step" hidden><legend class="q" tabindex="-1">How big is the house?</legend>
+        <div class="slider"><label class="sr" for="size">Floor area in square metres</label>
+          <input id="size" name="size" type="range" min="{{sizeMin}}" max="{{sizeMax}}" step="{{sizeStep}}" value="{{sizeStart}}">
+          <p><span>Terrace</span><output id="size-out" for="size">{{sizeStart}} m²</output><span>Detached</span></p></div></fieldset>
+      <fieldset class="step" hidden><legend class="q" tabindex="-1">What should go on it?</legend><div class="choices">{{covers}}</div></fieldset>
+      <fieldset class="step" hidden><legend class="q" tabindex="-1">Anything else while we are up there?</legend><div class="choices">{{extras}}</div></fieldset>
+      <fieldset class="step" hidden><legend class="q" tabindex="-1">Who should we ring about it?</legend>
+        <div class="fields">
+          <p><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error"><span class="error" id="name-error"></span></p>
+          <p><label for="f-town">Town or postcode</label><input id="f-town" name="town" autocomplete="postal-code" maxlength="80" required aria-describedby="town-error"><span class="error" id="town-error"></span></p>
+          <p class="full"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" required aria-describedby="phone-error"><span class="error" id="phone-error"></span></p>
+        </div>
+        <p class="fine">We use this to ring you about this roof. <a href="/privacy.html">Privacy</a></p>
+      </fieldset>
+
+      <p id="form-status" class="status" role="alert"></p>
+      <div class="buttons">
+        <button id="back" class="round" type="button" hidden><span class="sr">Back</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+        <button id="next" class="button" type="button">Next</button>
+        <button id="send" class="button" type="submit" hidden><span>Send this roof</span></button>
+      </div>
+    </form>
+    <div id="sent" class="card" tabindex="-1" hidden>
+      <h2>That is with us.</h2>
+      <p>We have your roof and the rough price of <strong id="sent-price"></strong>. We will ring to arrange a time to measure up.</p>
+      <button id="again" class="button" type="button">Change something</button>
+    </div>
+    <noscript><p class="noscript">The price calculator needs JavaScript. Ring {{phone}} and we will price it with you.</p></noscript>
+  </section>
+
+  <div class="strip"><dl class="wrap">
+    <div><dt>Price first</dt><dd>A rough range before you give us a name or number.</dd></div>
+    <div><dt>Then fixed</dt><dd>We measure up and put one price in writing.</dd></div>
+    <div><dt>Leaking?</dt><dd>Skip all this and ring <a href="tel:{{phoneHref}}">{{phone}}</a>.</dd></div>
+  </dl></div>
+
+  <section class="services" id="services"><div class="wrap">
+    <div class="intro"><h2>Roofing services and prices</h2><p>Pick one and the house at the top shows you how it looks and what it adds.</p></div>
+    <ul class="price-list">{{services}}</ul>
+  </div></section>
+
+  <section class="days" id="days" aria-labelledby="days-title">
+    <div class="pin">
+      <div class="stage-copy"><h2 id="days-title">What happens on your roof, day by day</h2><ol class="stage-text">{{stages}}</ol></div>
+      <canvas id="build" role="img" aria-label="3D model of a house being re-roofed: scaffold up, old tiles off, membrane and battens on, slates laid, chimney and gutters finished."></canvas>
+      <nav class="stage-tabs" aria-label="Jump to a day">{{tabs}}</nav>
+    </div>
+  </section>
+
+  <section class="examples" id="examples"><div class="wrap">
+    <div class="intro"><h2>Three roofs to start from</h2><p>Examples rather than past jobs. Choose the nearest one and change it to match yours.</p></div>
+    <ul>{{examples}}</ul>
+  </div></section>
+
+  {{reviews}}
+
+  <section class="questions" id="questions"><div class="wrap">
+    <h2>Common questions</h2><div class="faq">{{faq}}</div>
+  </div></section>
+
+  <section class="leak"><div class="wrap">
+    <h2>Water coming in now?</h2>
+    <p>Do not fill anything in. Put a bucket under it, stay off the roof, and ring us.</p>
+    <a class="big-phone" href="tel:{{phoneHref}}">{{phone}}</a>
+    <p class="small">{{hours}}</p>
+  </div></section>
+</main>
+{{footer:home}}
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#e9e8ec"><script type="module">
+import {Stage} from '/src/scene/stage.js'; import {makeMaterials} from '/src/scene/materials.js'; import {House} from '/src/scene/house.js'
+const m=makeMaterials();
+window.shot=(o,w=420,h=420,view={},after)=>{const c=document.createElement('canvas');c.style.cssText=`width:${w}px;height:${h}px;float:left`;document.body.append(c);
+const s=new Stage(c,{preserve:true});const H=new House(m,o);s.scene.add(H.group);Object.assign(s.goal,view);s.snap();for(const e of o.extras||[])H.setExtra(e,1);after?.(H,s);s.place();s.render();return [H,s]}
+window.ready=1
+</script>

@@ -1,0 +1,20 @@
+{
+  "name": "overlap-roofing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^6.0.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

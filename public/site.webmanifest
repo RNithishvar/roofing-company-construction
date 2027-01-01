@@ -1,0 +1,1 @@
+{ "name": "Overlap Roofing", "short_name": "Overlap", "start_url": "/", "display": "browser", "background_color": "#e8e7ec", "theme_color": "#e8e7ec", "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }] }
